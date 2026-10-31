@@ -1,6 +1,7 @@
-# AGENTS.md — droneengage_yolo_ai
+# AGENTS.md — droneengage_yolo_ai_obs
 
-DroneEngage YOLO AI detector (`de_ai`, binary `de_ai_tracker.so`).
+DroneEngage YOLO AI detector (`de_ai`, binary `de_ai_tracker.so`) — this
+repo was renamed from `droneengage_yolo_ai`.
 Runs YOLOv8 inference for object detection on a Raspberry Pi 5 with a
 Hailo8L TPU, or via a UDP-AI source (e.g. IMX500). Acts as a
 recognition/detection provider in the video pipeline — reads tracked
