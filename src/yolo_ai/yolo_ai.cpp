@@ -301,6 +301,7 @@ int CYOLOAI::run() {
 
     const size_t output_yuv_frame_size = (static_cast<size_t>(original_frame_width) * original_frame_height * 3) / 2;
     
+#ifndef TEST_MODE_NO_HAILO_LINK
     // Pre-calculate the scale factors for converting normalized coordinates
     const float scale_x = static_cast<float>(original_frame_width);
     const float scale_y = static_cast<float>(original_frame_height);
@@ -314,11 +315,14 @@ int CYOLOAI::run() {
         pre_allocated_output_buffers.emplace_back(output_size); // Allocates a vector of `output_size` bytes
     }
 
+#endif // TEST_MODE_NO_HAILO_LINK
+
     m_exit_thread = false;
 
     uint64_t frame_counter = 0;
 
 
+#ifndef TEST_MODE_NO_HAILO_LINK
     std::vector<OutTensor> output_tensors;
 output_tensors.reserve(infer_model->get_output_names().size());
 
@@ -341,6 +345,8 @@ for (size_t i = 0; i < infer_model->get_output_names().size(); ++i) {
 const float max_distance_sq = 0.5f; // Max squared distance in normalized coordinates
 const cv::Point2f frame_center(0.5f, 0.5f); // Constant within scope
             
+#endif // TEST_MODE_NO_HAILO_LINK
+
 // Main processing loop
 while (!m_exit_thread) {
     auto start_time = std::chrono::high_resolution_clock::now();
