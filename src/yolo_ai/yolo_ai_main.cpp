@@ -6,7 +6,7 @@
 
 #include "../de_common/de_databus/configFile.hpp"
 #include "../de_common/de_databus/messages.hpp"
-#include "../de_common/helpers/overlay_target.hpp"
+#include "../de_common/de_libs/overlay_target.hpp"
 
 #include "video.hpp"
 #include "yolo_ai_best_box.hpp"
