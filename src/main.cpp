@@ -18,6 +18,7 @@
 
 
 #include "./de_common/helpers/json_nlohmann.hpp"
+#include "./de_common/helpers/de_sim_gate.hpp"
 
 using Json_de = nlohmann::json;
 
@@ -314,6 +315,8 @@ void quit_handler( int sig )
 
     }
 }
+
+DE_EXPECT_SIM(false);
 
 int main (int argc, char *argv[]) 
 {
