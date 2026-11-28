@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="620" viewBox="0 0 980 620" font-family="monospace" font-size="13">
+  <defs>
+    <marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#333"/>
+    </marker>
+  </defs>
+  <style>
+    .step { fill:#f5f5f5; stroke:#333; stroke-width:1.5; rx:6; }
+    .dec  { fill:#fef3e0; stroke:#b46a00; }
+    .side { fill:#e8f0fe; stroke:#1a5fb4; }
+    .lbl { font-size:12px; fill:#333; }
+    .sm  { font-size:11px; fill:#555; }
+    .hd  { font-size:14px; font-weight:bold; fill:#222; }
+  </style>
+
+  <text x="20" y="26" class="hd">CYOLOAI::run() - one pass of the frame loop (Hailo build)</text>
+
+  <!-- steps column -->
+  <rect x="60" y="50" width="380" height="52" class="step"/>
+  <text x="75" y="70" class="lbl">1. video_capture.read()</text>
+  <text x="75" y="88" class="sm">BGR frame from source_video_device (V4L2, MJPG, 30fps)</text>
+
+  <rect x="60" y="125" width="380" height="52" class="dec"/>
+  <text x="75" y="145" class="lbl">2. AI active?  (m_is_AI_yolo_active_initial)</text>
+  <text x="75" y="163" class="sm">set by SEARCH/ENABLE action, cleared by DISABLE/pause</text>
+
+  <rect x="60" y="200" width="380" height="52" class="step"/>
+  <text x="75" y="220" class="lbl">3. cv::resize to nnWidth x nnHeight (640x640)</text>
+  <text x="75" y="238" class="sm">letterbox-free stretch into pre-allocated Mat</text>
+
+  <rect x="60" y="275" width="380" height="52" class="step"/>
+  <text x="75" y="295" class="lbl">4. HailoRT async inference</text>
+  <text x="75" y="313" class="sm">set_buffer -&gt; wait_for_async_ready -&gt; run_async -&gt; job.wait</text>
+
+  <rect x="60" y="350" width="380" height="52" class="step"/>
+  <text x="75" y="370" class="lbl">5. Parse on-device NMS tensor</text>
+  <text x="75" y="388" class="sm">per class: [count][ymin,xmin,ymax,xmax,conf]*  (float32)</text>
+
+  <rect x="60" y="425" width="380" height="70" class="step"/>
+  <text x="75" y="445" class="lbl">6. Score + pick best box</text>
+  <text x="75" y="463" class="sm">score = 0.5*conf + 0.3*center + 0.15*persist + 0.05*area</text>
+  <text x="75" y="481" class="sm">filter: confidence &gt;= 0.5 AND class in allowed set</text>
+
+  <rect x="60" y="520" width="380" height="60" class="step"/>
+  <text x="75" y="540" class="lbl">7. cvtColor BGR-&gt;I420, write() to output device</text>
+  <text x="75" y="558" class="sm">v4l2loopback fed every frame, AI active or not</text>
+
+  <!-- arrows -->
+  <line x1="250" y1="102" x2="250" y2="122" stroke="#333" stroke-width="1.5" marker-end="url(#arr2)"/>
+  <line x1="250" y1="177" x2="250" y2="197" stroke="#333" stroke-width="1.5" marker-end="url(#arr2)"/>
+  <line x1="250" y1="252" x2="250" y2="272" stroke="#333" stroke-width="1.5" marker-end="url(#arr2)"/>
+  <line x1="250" y1="327" x2="250" y2="347" stroke="#333" stroke-width="1.5" marker-end="url(#arr2)"/>
+  <line x1="250" y1="402" x2="250" y2="422" stroke="#333" stroke-width="1.5" marker-end="url(#arr2)"/>
+  <line x1="250" y1="495" x2="250" y2="517" stroke="#333" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+  <!-- side effects -->
+  <rect x="540" y="350" width="400" height="130" class="side"/>
+  <text x="555" y="372" class="hd">Callbacks (to CYOLOAI_Main)</text>
+  <text x="555" y="394" class="sm">onBestObject(b)     -&gt; 1077/6539 paths (b carries class+conf)</text>
+  <text x="555" y="412" class="sm">onTrack(list)       -&gt; DEBUG only</text>
+  <text x="555" y="430" class="sm">onTrackStatusChanged-&gt; 1077 DETECTED/LOST edges</text>
+  <text x="555" y="448" class="sm">onCameraOverlayDetections/Remove -&gt; 6539 shapes (de_camera_draw)</text>
+  <text x="555" y="468" class="sm">cadence: every frames_to_skip_between_messages-th frame</text>
+
+  <line x1="440" y1="460" x2="535" y2="430" stroke="#1a5fb4" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+  <rect x="540" y="520" width="400" height="60" class="side"/>
+  <text x="555" y="540" class="sm">de_camera_draw=false: boxes painted on the frame itself</text>
+  <text x="555" y="556" class="sm">(green rects + label, best box in black) - step 5.5 in code</text>
+  <line x1="440" y1="550" x2="535" y2="550" stroke="#1a5fb4" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+  <text x="20" y="605" class="sm">Pre-allocated per run: input Mat, I420 output Mat, output buffers per NMS tensor. Allocations stay out of the loop.</text>
+</svg>

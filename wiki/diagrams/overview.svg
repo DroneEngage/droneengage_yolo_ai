@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="monospace" font-size="13">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#333"/>
+    </marker>
+    <marker id="arrB" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#1a5fb4"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill:#f5f5f5; stroke:#333; stroke-width:1.5; rx:6; }
+    .dev { fill:#e8f0fe; stroke:#1a5fb4; }
+    .ai  { fill:#fef3e0; stroke:#b46a00; }
+    .bus { fill:#e6f4ea; stroke:#1e7e34; }
+    .lbl { font-size:12px; fill:#333; }
+    .sm  { font-size:11px; fill:#555; }
+    .hd  { font-size:14px; font-weight:bold; fill:#222; }
+  </style>
+
+  <text x="20" y="26" class="hd">de_ai in the system (Hailo build)</text>
+
+  <!-- camera -->
+  <rect x="30" y="60" width="170" height="60" class="box dev"/>
+  <text x="45" y="84" class="lbl">physical camera</text>
+  <text x="45" y="102" class="sm">/dev/videoN (source)</text>
+
+  <!-- de_ai box -->
+  <rect x="280" y="40" width="330" height="140" class="box ai"/>
+  <text x="295" y="64" class="hd">de_ai  (de_ai_tracker.so)</text>
+  <text x="295" y="86" class="sm">read frame (cv::VideoCapture)</text>
+  <text x="295" y="104" class="sm">resize -&gt; Hailo-8L YOLOv8 (.hef)</text>
+  <text x="295" y="122" class="sm">NMS parse -&gt; best-box scoring</text>
+  <text x="295" y="140" class="sm">optional local draw / overlay msgs</text>
+  <text x="295" y="158" class="sm">write I420 -&gt; virtual device</text>
+
+  <!-- virtual device -->
+  <rect x="700" y="60" width="200" height="60" class="box dev"/>
+  <text x="715" y="84" class="lbl">v4l2loopback</text>
+  <text x="715" y="102" class="sm">/dev/videoM (DE-TRK)</text>
+
+  <!-- de_camera -->
+  <rect x="700" y="160" width="200" height="60" class="box dev"/>
+  <text x="715" y="184" class="lbl">de_camera</text>
+  <text x="715" y="202" class="sm">WebRTC stream + overlay</text>
+
+  <!-- arrows video path -->
+  <line x1="200" y1="90" x2="275" y2="90" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="205" y="82" class="sm">BGR frames</text>
+  <line x1="610" y1="90" x2="695" y2="90" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="615" y="82" class="sm">I420 frames</text>
+  <line x1="800" y1="120" x2="800" y2="155" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- de_comm bus -->
+  <rect x="280" y="280" width="330" height="80" class="box bus"/>
+  <text x="295" y="304" class="hd">de_comm (UDP databus)</text>
+  <text x="295" y="324" class="sm">in : 1076 AI_Recognition_ACTION (SEARCH/ENABLE/DISABLE/CLASS_LIST)</text>
+  <text x="295" y="342" class="sm">out: 1077 AI_Recognition_STATUS  +  6539 CAMERA_OVERLAY_ACTION</text>
+
+  <line x1="445" y1="180" x2="445" y2="275" stroke="#1a5fb4" stroke-width="1.5" marker-end="url(#arrB)"/>
+  <line x1="480" y1="275" x2="480" y2="180" stroke="#1a5fb4" stroke-width="1.5" marker-end="url(#arrB)"/>
+
+  <!-- overlay msg to de_camera -->
+  <path d="M 610 150 C 670 150 660 190 695 190" stroke="#1a5fb4" stroke-width="1.5" fill="none" marker-end="url(#arrB)"/>
+  <text x="620" y="140" class="sm">6539 overlay SET/REMOVE shapes</text>
+
+  <!-- alternative UDP source -->
+  <rect x="30" y="420" width="330" height="100" class="box" stroke-dasharray="6,4"/>
+  <text x="45" y="444" class="hd">UDP_AI_DETECTION build (no camera)</text>
+  <text x="45" y="464" class="sm">external detector (e.g. IMX500 postprocessor)</text>
+  <text x="45" y="482" class="sm">UDP datagrams -&gt; external_ai_feed_port (12347)</text>
+  <text x="45" y="500" class="sm">no video pass-through, no Hailo</text>
+
+  <path d="M 360 470 C 440 470 430 370 440 365" stroke="#b46a00" stroke-width="1.5" fill="none" marker-end="url(#arr)" stroke-dasharray="5,4"/>
+  <text x="430" y="430" class="sm">ParsedDetection -&gt; same bus output</text>
+
+  <text x="20" y="545" class="sm">Note: 1078 TargetLocation was removed with the observation contract - detection results now reach the bus only via 1077 status + 6539 overlay shapes.</text>
+</svg>

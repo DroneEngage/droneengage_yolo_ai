@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="480" viewBox="0 0 980 480" font-family="monospace" font-size="13">
+  <defs>
+    <marker id="arr3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#333"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill:#f5f5f5; stroke:#333; stroke-width:1.5; rx:6; }
+    .ai  { fill:#fef3e0; stroke:#b46a00; }
+    .lbl { font-size:12px; fill:#333; }
+    .sm  { font-size:11px; fill:#555; }
+    .hd  { font-size:14px; font-weight:bold; fill:#222; }
+    .rm  { font-size:11px; fill:#a33; }
+  </style>
+
+  <text x="20" y="26" class="hd">de_ai message surfaces</text>
+
+  <!-- module -->
+  <rect x="380" y="170" width="220" height="120" class="box ai"/>
+  <text x="395" y="194" class="hd">de_ai</text>
+  <text x="395" y="214" class="sm">CYOLOAI_Parser  (in)</text>
+  <text x="395" y="232" class="sm">CYOLOAI_Main    (state)</text>
+  <text x="395" y="250" class="sm">CYOLOAI_Facade  (out)</text>
+  <text x="395" y="272" class="sm">MODULE_CLASS_A_RECOGNITION</text>
+
+  <!-- inbound -->
+  <rect x="40" y="60" width="270" height="180" class="box"/>
+  <text x="55" y="84" class="hd">IN (from GCS / modules)</text>
+  <text x="55" y="108" class="lbl">1076 AI_Recognition_ACTION</text>
+  <text x="70" y="126" class="sm">a=1 SEARCH   i=[class ids]</text>
+  <text x="70" y="144" class="sm">a=2 DISABLE</text>
+  <text x="70" y="162" class="sm">a=3 ENABLE</text>
+  <text x="70" y="180" class="sm">a=4 CLASS_LIST</text>
+  <text x="55" y="208" class="lbl">1005 RemoteExecute</text>
+  <text x="70" y="226" class="sm">parsed, no commands implemented</text>
+
+  <line x1="310" y1="180" x2="375" y2="210" stroke="#333" stroke-width="1.5" marker-end="url(#arr3)"/>
+
+  <!-- outbound -->
+  <rect x="670" y="60" width="280" height="200" class="box"/>
+  <text x="685" y="84" class="hd">OUT (onto the bus)</text>
+  <text x="685" y="108" class="lbl">1077 AI_Recognition_STATUS</text>
+  <text x="700" y="126" class="sm">a: 0 LOST / 1 DETECTED / 2 ENABLED</text>
+  <text x="700" y="144" class="sm">   3 DISABLED / 4 CLASS_LIST + c[]</text>
+  <text x="685" y="172" class="lbl">6539 CAMERA_OVERLAY_ACTION</text>
+  <text x="700" y="190" class="sm">a=0 SET_SHAPE s[] ids 9300+/9350+</text>
+  <text x="700" y="208" class="sm">a=1 REMOVE_SHAPE i[] ; t = overlay target</text>
+  <text x="685" y="236" class="rm">1078 TargetLocation: REMOVED</text>
+  <text x="700" y="252" class="rm">senders are no-ops (observation contract)</text>
+
+  <line x1="600" y1="210" x2="665" y2="180" stroke="#333" stroke-width="1.5" marker-end="url(#arr3)"/>
+
+  <!-- UDP feed -->
+  <rect x="40" y="320" width="400" height="110" class="box" stroke-dasharray="6,4"/>
+  <text x="55" y="344" class="hd">IN (UDP_AI_DETECTION build only)</text>
+  <text x="55" y="366" class="lbl">external_ai_feed_port (default 12347)</text>
+  <text x="55" y="386" class="sm">datagram: u32 0xDDCCBBAA | 4x double x,y,w,h |</text>
+  <text x="55" y="404" class="sm">u8 name_len | name bytes | u32 category | f32 confidence</text>
+
+  <line x1="440" y1="320" x2="470" y2="293" stroke="#333" stroke-width="1.5" marker-end="url(#arr3)" stroke-dasharray="5,4"/>
+
+  <text x="20" y="462" class="sm">State machine: ENABLED -&gt; (SEARCH) -&gt; inference runs -&gt; DETECTED/LOST edges on 1077. DISABLE -&gt; pause + DISABLED.</text>
+</svg>
