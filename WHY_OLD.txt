@@ -1,0 +1,91 @@
+WHY THIS REPO IS OLD
+===================
+
+This repo (droneengage_yolo_ai, module de_ai) is RETIRED.
+The replacement is droneengage_yolo_ai_generic (module de_perceive).
+Do not deploy new builds from this repo. Keep it as a reference only.
+
+The two repos do not share git history. The new repo started on
+2026-03-02 as a separate repo.
+
+Where the old code went
+-----------------------
+- The Hailo-8L path in this repo became the "hailo" backend in de_perceive.
+- The IMX500/UDP path in this repo became the "imx500_udp" backend in de_perceive.
+
+
+Comparison (state on 2026-12-10)
+--------------------------------
+
+Module name
+  OLD: de_ai (de_ai_tracker.so)
+  NEW: de_perceive
+
+Status
+  OLD: RETIRED. The readme says: do not deploy new builds.
+  NEW: Current. The README marks it DEMO for the 2026.12 release (CA-0120).
+
+Version
+  OLD: 1.4.12
+  NEW: 1.0.18
+
+Last commit
+  OLD: 2026-11-29 (fa4670d, de_common sync)
+  NEW: 2026-12-10 (06df45f)
+
+Commits
+  OLD: 77
+  NEW: 97
+
+Hardware
+  OLD: Hailo-8L on a Pi 5, plus a separate IMX500/UDP path.
+  NEW: Backends that you can plug in: onnx (default), rknn (Radxa NPU),
+       litert, hailo, imx500_udp.
+
+Source
+  OLD: src/yolo_ai/, about 2.8k lines.
+  NEW: src/perceive/ plus backends/*, a thermal governor, model packages
+       and a capabilities query. The 63k-line total includes the vendored
+       LiteRT and JSON headers.
+
+Models
+  OLD: yolov8s.hef only.
+  NEW: YOLOv5, v8, v11 and v26 in ONNX, RKNN, TFLite and HEF formats.
+
+Config
+  OLD: de_ai_tracker.config.module.json
+  NEW: de_perceive.config.module.json and an RKNN variant.
+
+Tests
+  OLD: src/test (small).
+  NEW: test/: a separate test program for each backend, the model package
+       and the thermal governor.
+
+Wiki
+  OLD: Full walkthrough in wiki/01-07 with diagrams.
+  NEW: litert-backend.md and model-package-format.md only.
+
+Remotes
+  OLD: Includes upstream (the DroneEngage org).
+  NEW: Only origin_local, the USB drive and backupDT. No upstream remote.
+
+
+What is the same
+----------------
+- Protocol: AI Recognition action and status (1076 / 1077) to and from
+  the GCS. Observations (6546) go to de_comm only and never reach the GCS.
+- Both use the de_common UDP bus.
+- Both pin de_common at f266e621. Here, src/de_common is one commit after
+  that pin.
+
+
+Loose ends
+----------
+1. The detailed wiki in this repo (wiki/01-07 + diagrams) was not moved to
+   the new repo.
+2. The workspace AGENTS.md still points to droneengage_yolo_ai/wiki/. That
+   path is not correct after the rename to droneengage_yolo_ai_OLD.
+3. In the new repo, the .version file says 1.0.13.0, but CMake says 1.0.18.
+   A release build writes a new .version, so this causes no problem.
+4. This repo still has scratch files: advancedxx, TODOHEFNY.txt,
+   yolov8_cam_ai2r2_streamer_Working2.cpp.
